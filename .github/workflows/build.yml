@@ -15,15 +15,19 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.0'
+
       # zip di repo tetap utuh, dibongkar cuma di mesin build
       - name: Bongkar zip
         run: unzip -q RitmeTerpsichore.zip -d kerja
 
       - name: Build
-        run: mvn -B package -f kerja/RitmeTerpsichore/pom.xml
+        run: gradle -p kerja/RitmeTerpsichore build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: RitmeTerpsichore-jar
-          path: kerja/RitmeTerpsichore/target/*.jar
+          path: kerja/RitmeTerpsichore/build/libs/*.jar
           if-no-files-found: error
