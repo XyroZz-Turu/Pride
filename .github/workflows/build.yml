@@ -1,0 +1,29 @@
+name: Build RitmeTerpsichore
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      # zip di repo tetap utuh, dibongkar cuma di mesin build
+      - name: Bongkar zip
+        run: unzip -q RitmeTerpsichore.zip -d kerja
+
+      - name: Build
+        run: mvn -B package -f kerja/RitmeTerpsichore/pom.xml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RitmeTerpsichore-jar
+          path: kerja/RitmeTerpsichore/target/*.jar
+          if-no-files-found: error
